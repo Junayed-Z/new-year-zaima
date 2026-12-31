@@ -133,12 +133,12 @@ const rand=(a,b)=>Math.random()*(b-a)+a;
 function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(180,Math.floor(W*H/5200))},()=>({x:rand(0,W),y:rand(0,H),r:rand(.35,1.35),phase:rand(0,7),speed:rand(.008,.025)}))}
 addEventListener('resize',resize);resize();
 function launch(x=rand(W*.07,W*.93),y=rand(H*.07,H*.58),special=false){
- fireworkSound(true);
+ //fireworkSound(true);
  const sx=rand(W*.12,W*.88),sy=H+8;
  rockets.push({x:sx,y:sy,vx:(x-sx)/42,vy:(y-sy)/42,life:42,color:colors[Math.floor(Math.random()*colors.length)],special});
 }
 function explode(x,y,color,special=false){
- fireworkSound(false);
+ //fireworkSound(false);
  if(special||Math.random()<.78)wordBursts.push({x,y,life:112,max:112,color,scale:rand(.68,1.02),rotation:rand(-.12,.12),seed:rand(0,100)});
  const count=special?125:92;
  for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=rand(.65,special?5.2:4.6);
